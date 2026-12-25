@@ -121,8 +121,9 @@ function skUpdateMotion(){
  if(!allowed)SKOrbitMotion.enabled=false;
  var playing=SKOrbitMotion.playing(allowed);
  orbit.dataset.motion=playing?'playing':'paused';orbit.dataset.motionAllowed=String(allowed);
- button.disabled=!allowed;button.textContent=SKOrbitMotion.enabled?'Pause orbit':'Play orbit';button.setAttribute('aria-pressed',String(SKOrbitMotion.enabled));
- note.textContent=!allowed?(reduced?'Static view · reduced motion preference.':'Static on this small screen. Widen the window to play.'):(playing?'Orbit playing · hover an ingredient card to pause.':SKOrbitMotion.enabled?'Paused while you explore a card.':'Static view · play a gentle orbit when ready.');
+ var hasFoods=orbit.querySelectorAll('.orbit-food').length>0;
+ button.parentElement.hidden=!allowed&&!(reduced&&hasFoods);button.hidden=!allowed;button.disabled=!allowed;button.textContent=SKOrbitMotion.enabled?'Pause orbit':'Play orbit';button.setAttribute('aria-pressed',String(SKOrbitMotion.enabled));
+ note.textContent=!allowed?(reduced?'Static view · reduced motion preference.':''):(playing?'Orbit playing · hover an ingredient card to pause.':SKOrbitMotion.enabled?'Paused while you explore a card.':'Static view · play a gentle orbit when ready.');
 }
 function skInitMotion(){
  var orbit=document.querySelector('.plate-orbit');if(!orbit)return;
