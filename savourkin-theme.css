@@ -249,3 +249,10 @@ body.dark-mode .profile-row.profile-row-active{box-shadow:0 0 0 1px rgba(224,175
 body.dark-mode :is(.vs-btn.active,.ai-send,.btt,.combo-chip.active,.diary-bar-fill){color:#1a1514}
 body.dark-mode .welcome-primary{color:#1a1514}
 .tv-ng{color:#008751}body.dark-mode .tv-ng{color:#34d399}
+
+/* The app footer is cocoa in both themes, so its colours are fixed. */
+.footer-copy,.footer-version{font-size:.875rem;line-height:1.6;color:#d5c6b5}
+.footer-copy{max-width:72ch}.footer-version{white-space:nowrap}
+.footer-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.footer-btn{min-height:44px;padding:8px 14px;font-size:.875rem;font-weight:700;line-height:1.4;color:#fdfbf7;background:#261e1c;border:1px solid #745735;border-radius:8px}
+.footer-btn:hover{background:#3c3028}.footer-btn:focus-visible{outline-color:#e0af70}

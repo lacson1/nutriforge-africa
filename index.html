@@ -749,7 +749,7 @@ button:focus-visible,.ca-btn:focus-visible{outline:2px solid var(--accent-green)
 .ai-loading span:nth-child(3){animation-delay:.4s}
 </style>
 <link rel="stylesheet" href="layout.css?v=44">
-<link rel="stylesheet" href="savourkin-theme.css?v=21">
+<link rel="stylesheet" href="savourkin-theme.css?v=22">
 </head>
 <body>
 
@@ -1137,16 +1137,16 @@ button:focus-visible,.ca-btn:focus-visible{outline:2px solid var(--accent-green)
   <div style="max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
     <div>
       <div style="font-size:14px;font-weight:700;margin-bottom:3px"><span class="brand-mark">Savourkin</span></div>
-      <div style="opacity:.5;line-height:1.6;font-size:10px">
+      <div class="footer-copy">
         Food planning for Africa and the African diaspora. Nutrition verification in progress.<br>
         Food library · dishes filter · Nigeria spotlight · diary &amp; goals · client profiles · drug–food checker · meal templates · offline PWA · AI assistant<br>
-        Data: FAO/INFOODS, USDA FoodData Central, WHO, peer-reviewed literature.<br>
-        <button type="button" onclick="openT2dmClinicalGuide()" style="margin-top:8px;font-size:11px;font-weight:600;padding:5px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:rgba(255,255,255,.9);cursor:pointer;margin-right:6px">Open the field guide</button>
-        <button type="button" onclick="openMethodology()" style="margin-top:8px;font-size:11px;font-weight:600;padding:5px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:rgba(255,255,255,.9);cursor:pointer">Methodology &amp; trust</button>
-        <button type="button" onclick="openVatProtocol()" style="margin-top:8px;font-size:11px;font-weight:600;padding:5px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:rgba(255,255,255,.9);cursor:pointer;margin-left:6px">VAT hub</button>
+        Data: FAO/INFOODS, USDA FoodData Central, WHO, peer-reviewed literature.
+        <div class="footer-actions"><button type="button" onclick="openT2dmClinicalGuide()" class="footer-btn">Open the field guide</button>
+        <button type="button" onclick="openMethodology()" class="footer-btn">Methodology &amp; trust</button>
+        <button type="button" onclick="openVatProtocol()" class="footer-btn">VAT hub</button></div>
       </div>
     </div>
-    <div style="opacity:.35;font-size:9px;white-space:nowrap">v6.1 · 2026</div>
+    <div class="footer-version">v6.1 · 2026</div>
   </div>
 </footer>
 
