@@ -6,7 +6,7 @@
   "scope": "./",
   "display": "standalone",
   "background_color": "#f5f4f0",
-  "theme_color": "#0f2a30",
+  "theme_color": "#1a1514",
   "icons": [
     {
       "src": "assets/brand/savourkin-icon.svg",
