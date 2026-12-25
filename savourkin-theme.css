@@ -216,3 +216,23 @@ body.dark-mode .drawer-backdrop{background:rgba(0,0,0,.55)}
 .dish-library-link{display:inline-block;margin:12px 0;font-size:1rem;color:var(--accent-green);font-weight:bold;padding:8px 0}
 .drawer-review-notice{padding:0 16px}.drawer-review-notice summary{list-style:none;min-height:44px;display:flex;align-items:center;flex-wrap:wrap;gap:4px;cursor:pointer}.drawer-review-notice summary::-webkit-details-marker{display:none}.drawer-review-notice .review-notice-more{color:var(--accent-green);text-decoration:underline;text-underline-offset:3px}.drawer-review-notice[open] .review-notice-more{display:none}.drawer-review-notice p{margin:0 0 14px}
 #proToolsBtn{display:flex!important;justify-content:space-between;align-items:center}#proToolsBtn::after{content:'▸';opacity:.6}#proToolsBtn[aria-pressed=true]::after{content:'▾'}.pro-tools-group[hidden]{display:none}.pro-tools-group button{padding-left:28px!important}
+
+/* Browse alignment, card controls and compact mobile header. */
+.browse-swap-row{padding:0 24px}.browse-swap-row>.ca-btn{font-size:.875rem}.browse-swap-row .filter-help{padding:0}
+.card{scroll-margin-top:96px;font-family:Lato,system-ui,sans-serif}
+.card button:not(.card-name){font-family:inherit}
+.card .stars-mini.not-rated{font-size:.875rem;line-height:1.6;color:var(--text-secondary)}
+.card .expand .portion-btn{width:44px;height:44px;flex:none;font-size:1.25rem}
+.orbit-motion-controls[hidden],.orbit-motion-controls button[hidden]{display:none}
+.weekly-planner .combo-week-builder>summary{margin-bottom:12px}
+.weekly-planner .combo-week-builder>summary:focus-visible{border-radius:8px}
+.header .overflow-menu{position:absolute;top:calc(100% + 8px);right:0;left:auto}
+@media(max-width:45rem){
+.browse-swap-row{padding:0 16px}
+.card .card-hover-actions{gap:4px}.card .card-hover-actions .ca-btn{padding:8px}
+.header{gap:4px 8px}.header .header-actions{flex:0 1 auto;flex-wrap:nowrap;margin-left:auto;gap:0}
+.header .header-actions .ha-btn{min-width:40px;padding:0}.header .welcome-guides>summary{padding:12px 6px}
+.brand-home{gap:7px}.brand-home .brand-mark{font-size:20px}
+}
+@media(max-width:24rem){.header{padding:12px;gap:4px}.brand-home .brand-mark{font-size:18px}.header .today-dashboard-trigger .brand-dd-chevron{display:none}}
+@media(max-width:21rem){.card{scroll-margin-top:136px}}

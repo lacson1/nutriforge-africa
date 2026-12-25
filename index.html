@@ -749,7 +749,7 @@ button:focus-visible,.ca-btn:focus-visible{outline:2px solid var(--accent-green)
 .ai-loading span:nth-child(3){animation-delay:.4s}
 </style>
 <link rel="stylesheet" href="layout.css?v=44">
-<link rel="stylesheet" href="savourkin-theme.css?v=19">
+<link rel="stylesheet" href="savourkin-theme.css?v=20">
 </head>
 <body>
 
@@ -1169,7 +1169,7 @@ button:focus-visible,.ca-btn:focus-visible{outline:2px solid var(--accent-green)
 <script src="js/swaps-ui.js?v=8"></script>
 <script src="js/scoring-core.js?v=49"></script>
 <script src="js/dish-images.js?v=1"></script>
-<script src="js/plate-exploration.js?v=9"></script>
+<script src="js/plate-exploration.js?v=10"></script>
 <script>
 // ── ENRICHMENT (classifyDrug, calcLongevity, confStars — ./js/scoring-core.js?v=49)
 
@@ -3873,7 +3873,7 @@ var render = (function(){
       var handHintBar='<div class="portion-hand-hint"><strong>Hand guide</strong> (rough): a <strong>fist</strong> ≈ a cup of cooked starch or fruit; a <strong>flat palm</strong> ≈ protein portion; <strong>two cupped hands</strong> ≈ a big veg portion. '+safeHtml(getHandPortionCue(f.catLabel==='Starchy vegetable'?'grain':f.cat))+'<em>Oil, salt, and stock cubes change health impact more than these numbers suggest — adjust cooking to match your clinician\'s advice.</em></div>';
       var evSpan=appMode==='patient'?(f.evidence==='High'?'<span class="ev-hi">Strong</span>':f.evidence==='Moderate'?'<span class="ev-mo">Good</span>':'<span class="ev-lo">Traditional</span>'):'<span class="ev-'+f.evidence.toLowerCase().substring(0,2)+'">'+f.evidence+'</span>';
 
-      if(f.compositionOnly){evSpan='<span class="ev-lo">Not rated</span>';starHtml='<span class="stars-mini">Not rated</span>';}
+      if(f.compositionOnly){evSpan='<span class="ev-lo">Not rated</span>';starHtml='<span class="stars-mini not-rated">Not rated</span>';}
       var sourceHtml=f.sourceUrl?'<div class="food-source" onclick="event.stopPropagation()"><a href="'+safeHtml(f.sourceUrl)+'" target="_blank" rel="noopener noreferrer">'+safeHtml(f.source||'FAO/INFOODS 2019')+' · '+safeHtml(f.sourceCode)+'</a><p>'+safeHtml(f.sourceNote||f.carbohydrateBasis||'Per 100 g edible portion')+'</p></div>':'<p class="nutrition-review-notice">Unverified nutrition: source, preparation and per-100 g basis have not been confirmed. Values are retained for compatibility, not certified as accurate.</p>';
       html+=
       '<div class="card'+(f.nigeria?' nigeria-food':(f.african?' african-food':''))+(inCompare?' in-compare':'')+(inPlate?' in-plate':'')+'" id="c'+f.id+'" style="animation-delay:'+Math.min(i*0.02,0.2)+'s">'+
@@ -3901,7 +3901,7 @@ var render = (function(){
         '<button class="ca-btn card-extra-action'+(inCompare?' compare-active':'')+'" onclick="toggleCompare('+f.id+')" aria-pressed="'+inCompare+'" title="Compare">'+(inCompare?'✓':'⚖')+' Compare</button>'+
         '<button class="ca-btn'+(inPlate?' plate-active':'')+'" onclick="togglePlate('+f.id+')" aria-pressed="'+inPlate+'" title="'+(inPlate?'On your plate — tap to remove':'Add to My Plate')+'">'+(inPlate?'✓ On plate':'+ Plate')+'</button>'+
         '<button class="ca-btn card-extra-action" onclick="logFoodToDiaryFromCard('+f.id+');event.stopPropagation()" title="Log to diary (uses portion if set)">Log</button>'+
-        '<button class="ca-btn card-extra-action" onclick="shareFood('+f.id+')" title="Share">↗</button>'+
+        '<button class="ca-btn card-extra-action" onclick="shareFood('+f.id+')" title="Share" aria-label="Share '+safeHtml(f.name)+'">↗</button>'+
       '</div>'+
       '<div class="card-swap-row"><button type="button" class="card-swap-trigger" onclick="openCardSwap('+f.id+')" aria-label="Find swaps for '+safeHtml(f.name)+'">Find a swap <span aria-hidden="true">⇄</span></button></div>'+
       '<button type="button" class="card-details-toggle" data-card-toggle aria-controls="food-details-'+f.id+'" aria-expanded="false" onclick="event.stopPropagation();tog('+f.id+')">Food details <span aria-hidden="true">+</span></button>'+
@@ -3912,7 +3912,7 @@ var render = (function(){
           '<button class="exp-tab" onclick="switchTab(\''+tid+'\',\'safety\',this)">Safety</button>'+
         '</div>'+
         '<div class="exp-pane active" id="'+tid+'-nutrition">'+
-          '<div class="portion-ctrl"><button class="portion-btn" onclick="changePortion('+f.id+',-25);event.stopPropagation()" title="−25 g">−</button><span class="portion-label" id="prt'+f.id+'">'+pg+'g serving</span><button class="portion-btn" onclick="changePortion('+f.id+',25);event.stopPropagation()" title="+25 g">+</button></div>'+
+          '<div class="portion-ctrl"><button class="portion-btn" onclick="changePortion('+f.id+',-25);event.stopPropagation()" title="−25 g" aria-label="Decrease serving by 25 g">−</button><span class="portion-label" id="prt'+f.id+'">'+pg+'g serving</span><button class="portion-btn" onclick="changePortion('+f.id+',25);event.stopPropagation()" title="+25 g" aria-label="Increase serving by 25 g">+</button></div>'+
           sourceHtml+condWhyNutrition+handHintBar+
           (f.compositionOnly?'':'<div class="radar-center">'+radarSVG(f.radar,f.nigeria?'#008751':(f.african?'var(--accent-amber)':'var(--accent-green)'),86)+'</div>')+
           '<div class="exp-cols"><div><div class="exp-section-label">Key micronutrients</div><div class="exp-box"><div class="exp-text">'+safeHtml(f.micro)+'</div></div></div><div><div class="exp-section-label">Bioactive compounds</div><div class="exp-box"><div class="exp-text">'+safeHtml(f.bio)+'</div></div></div></div>'+
