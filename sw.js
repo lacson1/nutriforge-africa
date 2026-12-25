@@ -1,11 +1,11 @@
 /* NutriForge — offline shell for static assets (same-origin only). */
-var CACHE_NAME = 'nutriforge-layout-75';
+var CACHE_NAME = 'nutriforge-layout-76';
 var PRECACHE = [
   './dish-library.html?v=2',
   './dish-library.css?v=4',
   './js/dish-discovery-data.js?v=8',
   './js/dish-discovery.js?v=4',
-  './savourkin-theme.css?v=21',
+  './savourkin-theme.css?v=22',
   './js/plate-exploration.js?v=10',
   './js/dish-images.js?v=1',
   './index.html',
