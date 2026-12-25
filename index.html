@@ -4,7 +4,7 @@
 <meta name="description" content="Savourkin v6.1 — Food nutrition estimates & African dishes, Nigeria spotlight filter, daily diary, goals, client profiles, drug–food checker, meal templates, offline-ready PWA.">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0f2a30">
+<meta name="theme-color" content="#1a1514">
 <link rel="icon" href="assets/brand/savourkin-icon.svg" type="image/svg+xml">
 <title>Savourkin · Food & meal tools</title>
 <link rel="manifest" href="manifest.json">
@@ -749,7 +749,7 @@ button:focus-visible,.ca-btn:focus-visible{outline:2px solid var(--accent-green)
 .ai-loading span:nth-child(3){animation-delay:.4s}
 </style>
 <link rel="stylesheet" href="layout.css?v=44">
-<link rel="stylesheet" href="savourkin-theme.css?v=20">
+<link rel="stylesheet" href="savourkin-theme.css?v=21">
 </head>
 <body>
 
@@ -3815,7 +3815,7 @@ var render = (function(){
         var tevBadge=tf.evidence==='High'?'<span class="ev-hi">High</span>':tf.evidence==='Moderate'?'<span class="ev-mo">Mod</span>':'<span class="ev-lo">'+safeHtml(tf.evidence)+'</span>';
         var tInPlate=!!plateMap[tf.id];var tInComp=compareSet.indexOf(tf.id)>-1;var tIsFav=!!favourites[tf.id];
         thtml+='<tr class="'+(tf.nigeria?'nigeria-row':(tf.african?'african-row':''))+'">'+
-          '<td><div class="tv-name" onclick="closeTableExpand();setTimeout(function(){var e=document.getElementById(\'c\'+'+tf.id+');if(e){e.scrollIntoView({behavior:\'smooth\',block:\'center\'});e.click()}},100)"><span class="tv-emoji">'+tf.emoji+'</span><span class="tv-foodname">'+safeHtml(tf.name)+(tf.nigeria?' <span style="color:#008751;font-size:8px;font-weight:700">NG</span>':'')+(tf.african?' <span style="color:var(--accent-amber);font-size:8px;font-weight:700">AF</span>':'')+'</span></div></td>'+
+          '<td><div class="tv-name" onclick="closeTableExpand();setTimeout(function(){var e=document.getElementById(\'c\'+'+tf.id+');if(e){e.scrollIntoView({behavior:\'smooth\',block:\'center\'});e.click()}},100)"><span class="tv-emoji">'+tf.emoji+'</span><span class="tv-foodname">'+safeHtml(tf.name)+(tf.nigeria?' <span class="tv-ng" style="font-size:8px;font-weight:700">NG</span>':'')+(tf.african?' <span style="color:var(--accent-amber);font-size:8px;font-weight:700">AF</span>':'')+'</span></div></td>'+
           '<td class="tv-num">'+tf.kcal+'</td>'+
           '<td class="tv-num" style="font-weight:700">'+tf.protein+'g</td>'+
           '<td class="tv-num">'+tf.carbs+'g</td>'+
